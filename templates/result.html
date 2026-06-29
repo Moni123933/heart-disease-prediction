@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <div class="result-card">
+
+        <h1>Prediction Result</h1>
+
+        {% if disease >= 50 %}
+            <div class="emoji">❤️</div>
+        {% else %}
+            <div class="emoji">✅</div>
+        {% endif %}
+
+        <h2 style="color: {{ color }};">
+            {{ result }}
+        </h2>
+
+        <div class="probability-box">
+
+            <h3>Disease Probability</h3>
+
+            <div class="bar">
+
+                <div class="fill"
+                     style="width: {{ disease }}%;"></div>
+
+            </div>
+
+            <p>{{ disease }}%</p>
+
+        </div>
+
+        <div class="probability-box">
+
+            <h3>No Disease Probability</h3>
+
+            <div class="bar green">
+
+                <div class="fill-green"
+                     style="width: {{ no_disease }}%;"></div>
+
+            </div>
+
+            <p>{{ no_disease }}%</p>
+
+        </div>
+
+        <div class="summary">
+
+            <h2>Patient Summary</h2>
+
+            <table>
+
+                <tr>
+                    <td>Age</td>
+                    <td>{{ age }}</td>
+                </tr>
+
+                <tr>
+                    <td>Blood Pressure</td>
+                    <td>{{ bp }}</td>
+                </tr>
+
+                <tr>
+                    <td>Cholesterol</td>
+                    <td>{{ chol }}</td>
+                </tr>
+
+                <tr>
+                    <td>Heart Rate</td>
+                    <td>{{ hr }}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="tips">
+
+            <h2>Health Recommendation</h2>
+
+            {% if disease >= 50 %}
+
+                <ul>
+
+                    <li>✔ Consult a Cardiologist.</li>
+
+                    <li>✔ Reduce Cholesterol.</li>
+
+                    <li>✔ Exercise Regularly.</li>
+
+                    <li>✔ Eat Healthy Food.</li>
+
+                    <li>✔ Avoid Smoking.</li>
+
+                </ul>
+
+            {% else %}
+
+                <ul>
+
+                    <li>✔ Continue Healthy Lifestyle.</li>
+
+                    <li>✔ Exercise Daily.</li>
+
+                    <li>✔ Eat Balanced Diet.</li>
+
+                    <li>✔ Regular Health Checkup.</li>
+
+                </ul>
+
+            {% endif %}
+
+        </div>
+
+        <div class="buttons">
+
+            <a href="/predict" class="btn">
+                Predict Again
+            </a>
+
+            <a href="/" class="btn">
+                Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
